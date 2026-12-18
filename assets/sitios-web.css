@@ -118,3 +118,4 @@ html.lb-open { overflow: hidden; }
   .sw .contact { padding-bottom: 96px; }
 }
 .sw .contact { padding-top: 40px; }
+@media (max-width: 760px) { .sw .nav.is-open .nav__links { background: var(--bg); } .sw .nav__toggle { color: var(--fg); } }

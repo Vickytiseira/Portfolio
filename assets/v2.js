@@ -10,4 +10,11 @@
   }
   document.querySelectorAll("[data-set-lang]").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setLang, true); }); });
   setLang(root.dataset.lang || "en");
+  var nav = document.querySelector(".nav"), tg = document.querySelector(".nav__toggle");
+  if (nav && tg) {
+    function setOpen(o) { nav.classList.toggle("is-open", o); tg.setAttribute("aria-expanded", String(o)); }
+    tg.addEventListener("click", function () { setOpen(!nav.classList.contains("is-open")); });
+    nav.querySelectorAll(".nav__links a").forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("is-open")) { setOpen(false); tg.focus(); } });
+  }
 })();
