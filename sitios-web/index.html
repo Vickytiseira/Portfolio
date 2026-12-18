@@ -16,6 +16,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#f3eee6">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <!-- Etiqueta de Google (Google Ads: conversión "Clic en WhatsApp") -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-753714321"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-753714321');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=DM+Sans:opsz,wght@9..40,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/v2.css">
@@ -226,6 +234,17 @@
 
   <script>
   (function () {
+    // Conversión de Google Ads: cada clic en un enlace de WhatsApp
+    [].forEach.call(document.querySelectorAll('a[href^="https://wa.me/"]'), function (a) {
+      a.addEventListener("click", function (e) {
+        if (typeof gtag !== "function") return;
+        var url = a.href, gone = false;
+        function go() { if (!gone) { gone = true; window.location.href = url; } }
+        var newTab = e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1 || a.target === "_blank";
+        gtag("event", "conversion", { send_to: "AW-753714321/UDGjCKyH784dEJGJs-cC", transport_type: "beacon", event_callback: newTab ? undefined : go });
+        if (!newTab) { e.preventDefault(); setTimeout(go, 800); }
+      });
+    });
     var dlg = document.querySelector(".lb");
     var cards = [].slice.call(document.querySelectorAll(".ex__open"));
     var vid = dlg.querySelector(".lb__video");
